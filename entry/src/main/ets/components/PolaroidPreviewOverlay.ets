@@ -7,15 +7,32 @@ import {
   FrameStyleConfig,
   FrameTheme,
   PixelArtwork,
+  createEmptyPixels,
   formatTimestamp,
   getFrameStyleConfig
 } from '../model/PixelModels';
 import { PixelAlgorithm } from '../manager/HistoryManager';
 import { PixelCanvasView } from './PixelCanvasView';
 
+function createDefaultPreviewArtwork(): PixelArtwork {
+  const now = Date.now();
+  return {
+    id: 'default_preview',
+    title: '未命名作品',
+    gridSize: 16,
+    pixels: createEmptyPixels(16),
+    stickers: [],
+    frameTheme: FrameTheme.CYBER_NEON,
+    caption: 'PixelCraft Studio',
+    isFavorite: false,
+    createdAt: now,
+    updatedAt: now
+  };
+}
+
 @Component
 export struct PolaroidPreviewOverlay {
-  @Prop artwork: PixelArtwork;
+  @Prop artwork: PixelArtwork = createDefaultPreviewArtwork();
   @Prop renderVersion: number = 0;
 
   onClose: () => void = () => {};
